@@ -47,21 +47,6 @@ genvm-lint check contracts/SwapbackExchange.py
 python3 scripts/deploy_and_demo.py   # Studionet; reads key from ~/.local/share/open-math/muse-agent.key
 ```
 
-The earlier `contracts/ExchangeCourt.py` draft (verdict-only, no inventory) is superseded by `SwapbackExchange`; it remains in history for reference. The local SQLite exchange pilot below is the off-chain presentation layer.
 
 ---
 
-## Local exchange pilot (off-chain presentation layer)
-
-Runnable **local SQLite exchange pilot**: buyer claim → store reply → purchase-time evidence freeze → manual fixture decision → buyer-selected compatible SKU → atomic hold → matching return → one replacement order → readback.
-
-Node.js 24+, no third-party runtime packages:
-
-```bash
-npm run demo
-npm test
-```
-
-Open http://127.0.0.1:4200. Loopback only. Persistent demo DB: `data/swapback.sqlite`. Demo role and buyer headers are *not authentication*; non-demo mode fails closed.
-
-Read [acceptance and remaining gaps](docs/ACCEPTANCE.md).
