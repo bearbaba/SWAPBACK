@@ -6,9 +6,8 @@ A GenLayer Intelligent Contract that judges product-exchange disputes with valid
 
 - **Contract:** `SwapbackExchange` — [`0x36785a1cE308DAba8416d59baC5E8BF9C336e427`](https://explorer-studio.genlayer.com/address/0x36785a1cE308DAba8416d59baC5E8BF9C336e427) (protocol `swapback-exchange-v1`, 11 methods)
 - **Deploy tx:** `0x991077faf16762b006626697dda6b69a0829cc9018668f6180d59351babb15d7`
-- **Demo:** 4 claims — ELIGIBLE → reserve → fulfill; DENIED (preference only); wrong-role reserve rejected; hold expiry releases stock and re-reserve succeeds. Six abuse attempts (wrong digest, double-reserve, replay fulfill, denied reserve, wrong role, expired fulfill) finalized with execution ERROR. Full tx table in [SUBMISSION.md](SUBMISSION.md), raw transcript in [tests/studionet-demo-transcript.txt](tests/studionet-demo-transcript.txt).
+- **Demo:** 4 claims — ELIGIBLE → reserve → fulfill; DENIED (preference only); wrong-role reserve rejected; hold expiry releases stock and re-reserve succeeds. Six abuse attempts (wrong digest, double-reserve, replay fulfill, denied reserve, wrong role, expired fulfill) finalized with execution ERROR. Full tx table in [docs/E2E_EVIDENCE.md](docs/E2E_EVIDENCE.md), raw transcript in [tests/studionet-demo-transcript.txt](tests/studionet-demo-transcript.txt).
 - **Final state (read back):** inventory `{seeded: 2, available: 1, held: 0, fulfilled: 1, conserved: true}`, stats `{claims_filed: 4, holds_expired: 1, units_fulfilled: 1}`.
-- **Video:** `video/swapback-demo.mp4` (114s, real explorer footage, burned subtitles).
 - **Tests:** 37/37 (`python3 -m unittest discover -s tests -v`), `genvm-lint check` clean. Security mapping in [SECURITY.md](SECURITY.md).
 
 **Honest scope:** Studionet/testnet demonstration, not audited. The demo signs with one wallet (operator + buyer; the seller of record never signs and the operator fulfills as warehouse agent — seller-signed fulfillment is covered by unit tests). Briefs are public summaries anchored by a SHA-256 snapshot hash; the contract does not fetch source evidence itself. No real shipment moves: the on-chain effect is the replacement-hold state a downstream warehouse pins to.
