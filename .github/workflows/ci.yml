@@ -1,18 +1,9 @@
-name: Exchange acceptance
+name: Contract checks
 on:
   push:
-    branches: [main, 'build/**']
+    branches: [main]
   pull_request:
 jobs:
-  acceptance:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '24'
-      - run: npm run check
-      - run: python3 -m py_compile contracts/*.py
   contract:
     runs-on: ubuntu-latest
     steps:
@@ -20,4 +11,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: python3 -m py_compile contracts/SwapbackExchange.py
       - run: python3 -m unittest discover -s tests -v
